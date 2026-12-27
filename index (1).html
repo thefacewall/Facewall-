@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face Wall</title>
+<style>
+:root{--bg:#eef1fb;--ink:#141a3a;--cell:#fff;--line:#c5ccea;--hot:#2f43d6;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10142b;--ink:#eef0ff;--cell:#1b2145;--line:#353e73;--hot:#8d9bff;--on:#10142b;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{margin:0 0 4px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+input,button.b{font:inherit;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--cell);color:var(--ink);min-width:0}
+.row input{flex:1}
+button.b{cursor:pointer}
+button.go{background:var(--hot);color:var(--on)}
+#g{display:block;width:100%;max-width:70vh;margin:12px auto 0;aspect-ratio:1;background:var(--cell);border:1px solid var(--line);touch-action:none}
+.file{position:relative;flex:1;text-align:center;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--cell)}
+.file input{position:absolute;inset:0;width:100%;opacity:0}
+#f{position:sticky;bottom:0;background:var(--bg);padding:8px 0;border-top:1px solid var(--line);margin-top:12px}
+small{display:block;margin-top:8px}
+#hello{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;padding:20px;
+background:linear-gradient(#0b1038b8,#0b1038e6),conic-gradient(#ff6b6b 25%,#ffd166 0 50%,#06d6a0 0 75%,#4c6fff 0) 0 0/96px 96px}
+#hello[hidden]{display:none}
+.card{margin:auto;max-width:360px;width:100%;text-align:center;color:#fff}
+.card h2{font-size:2.6rem;line-height:1.05;margin:0 0 12px}
+.card input,.card button{width:100%;box-sizing:border-box;margin-top:10px}
+.card #gez{background:transparent;color:#fff;border-color:#fff}
+[hidden]{display:none!important}
+</style></head><body><section id="hello">
+<div class="card">
+<h2>One wall.<br>A million faces.</h2>
+<p>My dream is to travel the world, discover new cultures and meet new people. Every square helps me get there.</p>
+<p>Claim your square, add your photo and leave your mark.</p>
+<div id="giris"><button class="b" type="button" id="goo" hidden>Continue with Google</button><input id="mail" type="email" placeholder="Your email" aria-label="Your email"><button class="b go" type="button" id="gir">Send sign-in link</button></div>
+<div id="hm" role="status"></div>
+<p><b>No nudity or sexual content. Ever.</b></p>
+<button class="b" type="button" id="gez">Explore the wall</button>
+</div></section>
+<main>
+<h1>Face Wall</h1>
+<div id="info">Loading…</div>
+<div class="row"><input id="q" placeholder="Search a name or square number"><button class="b" id="ara">Search</button></div>
+<div class="row"><button class="b" id="on">Previous</button><span id="pg"></span><button class="b" id="ar">Next</button></div>
+<canvas id="g" width="1000" height="1000" aria-label="Wall of squares. Pinch to zoom, drag to move."></canvas>
+<div class="row"><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button></div>
+<div class="row" id="hesap" hidden><span id="kim"></span><button class="b" id="cik">Sign out</button><button class="b" id="hsil">Delete account</button></div>
+
+<div id="am" role="status"></div>
+<form id="f" hidden>
+<div class="row"><strong id="sel" style="flex:1"></strong><button class="b" type="button" id="kapat" aria-label="Close">✕</button></div>
+<div class="row"><button class="b go" type="button" id="buy" style="flex:1"></button></div>
+<small>One square per person. Deleting your account removes it, with no refund.</small>
+<div id="ed" hidden>
+<div class="row"><label class="file"><span id="fn">Add image or logo</span><input id="foto" type="file" accept="image/*"></label><input id="ad" placeholder="Username" maxlength="30" required></div>
+<label><small><input type="checkbox" required> I may use this content, it contains no nudity or sexual content, and I agree to show it publicly.</small></label>
+<div class="row"><button class="b go">Save to my square</button></div>
+</div>
+<div class="row"><button class="b" type="button" id="pay">Copy link</button><button class="b" type="button" id="rep" hidden>Report</button></div>
+<div id="msg" role="status"></div>
+</form>
+<button class="b" type="button" id="mod" hidden>Moderation</button>
+<div id="list"></div>
+<details><summary>Terms and rules</summary><p>One square per person, paid once and permanently yours, with your username and a photo or logo. If you delete your account, your square is removed, can be sold again and is not refunded. Nudity, sexual or suggestive content, hate, violence, scams and content you have no right to use are forbidden. Every upload is reviewed before others see it.</p></details>
+<details><summary>Refunds</summary><p>Squares that break the rules are removed without refund. For payment problems, write to us in Help within 14 days. Your legal rights as a consumer are not affected.</p></details>
+<details><summary>Privacy</summary><p>We store your email to sign you in, and your name, text or image to show your square. Reports and help messages are stored so we can handle them. "Delete account" removes your account and squares.</p></details>
+<details id="help"><summary>Help</summary>
+<form id="hf">
+<div class="row"><select class="b" id="hk" aria-label="Topic"><option>Payment problem</option><option>My square or image</option><option>Sign-in or account</option><option>Bug</option><option>Other</option></select></div>
+<div class="row"><input id="ht" maxlength="500" placeholder="Describe the problem" aria-label="Message" required><button class="b go">Send</button></div>
+</form>
+<div id="hs" role="status"></div>
+<div id="hl"></div>
+</details>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// KURULUM: bu iki satırı Supabase projenden doldur (yalnızca publishable/anon anahtar!)
+const URL_ = "https://wbalzrytmdodorwckupx.supabase.co", KEY = "sb_publishable_X8JLunViAQj-HjXsVIMVWg_eQHRvdSJ";
+const $=id=>document.getElementById(id),TOP=1000000,N=10000;
+const db=URL_.startsWith('http')?supabase.createClient(URL_,KEY):null;
+let cnt=0,page=0,sec=null,data={};
+const cv=$('g'),cx=cv.getContext('2d'),pics={};let z=1,ox=0,oy=0;
+function draw(){const css=getComputedStyle(document.documentElement),col=v=>css.getPropertyValue(v).trim();
+z=Math.min(40,Math.max(1,z));const lim=1000-1000*z;ox=Math.min(0,Math.max(lim,ox));oy=Math.min(0,Math.max(lim,oy));
+cx.setTransform(1,0,0,1,0,0);cx.fillStyle=col('--cell');cx.fillRect(0,0,1000,1000);cx.setTransform(z,0,0,z,ox,oy);
+cx.strokeStyle=col('--line');cx.lineWidth=Math.min(1,1/z);cx.beginPath();for(let i=0;i<=100;i++){cx.moveTo(i*10,0);cx.lineTo(i*10,1000);cx.moveTo(0,i*10);cx.lineTo(1000,i*10)}cx.stroke();
+const at=no=>{const i=no-page*N-1;return[i%100*10,Math.floor(i/100)*10]};
+for(const no in data){const k=data[no],[x,y]=at(+no);if(k.img){let p=pics[k.img];if(!p){p=pics[k.img]=new Image();p.onload=draw;p.src=k.img}if(p.complete)cx.drawImage(p,x,y,10,10)}else{cx.fillStyle=col('--line');cx.fillRect(x,y,10,10)}}
+if(sec>page*N&&sec<=(page+1)*N){const[x,y]=at(sec);cx.strokeStyle=col('--hot');cx.lineWidth=2.5/z+.5;cx.strokeRect(x,y,10,10)}
+$('pg').textContent=`${page*N+1} – ${(page+1)*N}`}
+const pts=new Map();let moved=0;
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*1000/r.height]};
+function zoom(f,x=500,y=500){const n=Math.min(40,Math.max(1,z*f));ox=x-(x-ox)*n/z;oy=y-(y-oy)*n/z;z=n;draw()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,pos(e))};
+cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const p=pos(e);moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);
+if(pts.size===1){ox+=p[0]-o[0];oy+=p[1]-o[1];pts.set(e.pointerId,p);draw()}else{moved=99;const q=[...pts].find(v=>v[0]!==e.pointerId)[1];
+const d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(p[0]-q[0],p[1]-q[1]);pts.set(e.pointerId,p);ox+=(p[0]-o[0])/2;oy+=(p[1]-o[1])/2;if(d0)zoom(d1/d0,(p[0]+q[0])/2,(p[1]+q[1])/2)}};
+cv.onpointerup=e=>{const tap=pts.size===1&&moved<12;pts.delete(e.pointerId);if(!tap)return;const[x,y]=pos(e),c=Math.floor((x-ox)/z/10),r=Math.floor((y-oy)/z/10);
+if(c>=0&&c<100&&r>=0&&r<100)pick(page*N+r*100+c+1)};
+cv.onpointercancel=e=>pts.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,...pos(e))},{passive:false});
+$('zi').onclick=()=>zoom(2);$('zo').onclick=()=>zoom(.5);
+$('foto').onchange=e=>$('fn').textContent=e.target.files[0]?e.target.files[0].name.slice(0,18):'Add image or logo';
+async function load(){draw();if(!db){$('info').textContent='Setup incomplete: database not connected.';return}
+const a={data:[]};for(let s=0;;s+=1000){const r=await db.from('duvar').select('no,ad,img,benim').gt('no',page*N).lte('no',(page+1)*N).order('no').range(s,s+999);if(r.error){a.error=r.error;break}a.data.push(...r.data);if(r.data.length<1000)break}
+const c=await db.from('duvar').select('*',{count:'exact',head:true});
+if(a.error||c.error){$('info').textContent='Could not load the wall. Refresh the page.';return}
+cnt=c.count;data={};a.data.forEach(k=>data[k.no]=k);$('info').textContent=`${c.count} squares claimed out of ${TOP.toLocaleString('en')} in total.`;draw()}
+const price=()=>cnt<1000?1:cnt<5000?2:cnt<50000?3:cnt<100000?4:5;
+function pick(no){sec=no;const k=data[no],mine=!!(k&&k.benim);$('f').hidden=false;$('msg').textContent='';
+$('sel').textContent=`Square #${no}`+(!k?'':mine?' is yours':': '+(k.ad||'taken'));
+$('buy').hidden=!!k;$('buy').textContent=user?`Buy for $${price()}`:`Sign in to buy for $${price()}`;
+$('ed').hidden=!mine;$('rep').hidden=!(k&&!mine&&(k.img||k.ad));history.replaceState(null,'','#'+no);draw()}
+async function go(no){if(!(no>=1&&no<=TOP))return;page=Math.floor((no-1)/N);await load();pick(no);{const i=(no-1)%N;z=8;ox=500-(i%100*10+5)*z;oy=500-(Math.floor(i/100)*10+5)*z;draw();cv.scrollIntoView({block:'center'})}}
+$('on').onclick=()=>{if(page>0){page--;load()}};
+$('ar').onclick=()=>{if((page+1)*N<TOP){page++;load()}};
+$('ara').onclick=async()=>{const q=$('q').value.trim();if(!q)return;if(/^\d+$/.test(q))return go(+q);if(!db)return;
+const r=await db.from('duvar').select('no').ilike('ad',`%${q}%`).limit(1);r.data&&r.data[0]?go(r.data[0].no):$('info').textContent='No approved square with that name.'};
+$('pay').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('msg').textContent='Link copied.'}catch(e){$('msg').textContent=location.href}};
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('msg');
+if(!db){m.textContent='Connect the database first.';return}
+if(!sec||data[sec]){m.textContent='Pick an empty square first.';return}
+let img;try{const p=await createImageBitmap($('foto').files[0]),c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(p.width,p.height);
+c.getContext('2d').drawImage(p,(p.width-s)/2,(p.height-s)/2,s,s,0,0,96,96);img=c.toDataURL('image/jpeg',.8)}catch(x){m.textContent='This photo could not be opened.';return}
+if(!user){m.textContent='Sign in first to claim a square.';return}
+const no=sec,r=await db.from('kareler').insert({no,ad:$('ad').value.trim(),img});
+if(r.error){m.textContent=r.error.code==='23505'?'Someone just took this square. Pick another.':'Could not save. Try again.';return}
+e.target.reset();$('fn').textContent='Choose photo';await load();pick(no);m.textContent='It’s yours! Others will see your photo after approval.'};
+let user=null,armed=false;
+$('gez').onclick=()=>$('hello').hidden=true;
+if(location.hash.length>1)$('hello').hidden=true;
+function who(s){user=s&&s.user;$('mod').hidden=true;$('list').textContent='';if(user)setTimeout(async()=>{const r=await db.rpc('admin_mi');$('mod').hidden=r.data!==true},0);$('giris').hidden=!!user;$('gez').textContent=user?'Enter the wall':'Explore the wall';$('hesap').hidden=!user;$('kim').textContent=user?user.email:''}
+if(db){db.auth.getSession().then(r=>who(r.data.session));db.auth.onAuthStateChange((_,s)=>{who(s);setTimeout(load,0)})}
+$('gir').onclick=async()=>{const email=$('mail').value.trim();if(!db||!email.includes('@')){$('hm').textContent='Enter a valid email.';return}
+const r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});$('hm').textContent=r.error?'Could not send the link. Try again later.':'Check your email for the link.'};
+$('cik').onclick=async()=>{await db.auth.signOut();$('hm').textContent='';$('hello').hidden=false};
+$('hsil').onclick=async()=>{if(!armed){armed=true;$('am').textContent='Your square will be removed and can be sold again. No refund. Tap again to confirm.';return}
+armed=false;const r=await db.rpc('hesap_sil');if(r.error){$('am').textContent='Could not remove.';return}await db.auth.signOut();await load();$('am').textContent='Account deleted.'};
+$('kapat').onclick=()=>{$('f').hidden=true;sec=null;draw()};
+$('buy').onclick=async()=>{if(!db)return;if(!user){$('hello').hidden=false;return}
+const no=sec,r=await db.from('kareler').insert({no});
+if(r.error){await load();pick(no);$('msg').textContent=r.error.code==='23505'?(r.error.message.includes('tek_kare')?'You already have a square. One per person.':'Someone just took this square.'):'Could not buy. Try again.';return}
+await load();pick(no);$('msg').textContent='It’s yours! Now add an image, logo or text.'};
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('msg'),no=sec,file=$('foto').files[0],yazi=$('ad').value.trim();
+if(!yazi){m.textContent='Choose a username.';return}
+const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,96,96);
+try{if(file){const p=await createImageBitmap(file),s=Math.min(96/p.width,96/p.height);g.drawImage(p,(96-p.width*s)/2,(96-p.height*s)/2,p.width*s,p.height*s)}
+else{g.fillStyle='#2f43d6';g.fillRect(0,0,96,96);g.fillStyle='#fff';g.font='bold 20px system-ui';g.textAlign='center';g.textBaseline='middle';
+const rows=yazi.match(/.{1,9}/gu);rows.forEach((t,i)=>g.fillText(t,48,48+(i-(rows.length-1)/2)*22,90))}}catch(x){m.textContent='This image could not be opened.';return}
+const r=await db.rpc('kare_guncelle',{n:no,yazi,gorsel:c.toDataURL('image/jpeg',.8)});
+if(r.error){m.textContent='Could not save. Try again.';return}
+e.target.reset();$('fn').textContent='Add image or logo';await load();pick(no);m.textContent='Saved. Others will see it after approval.'};
+$('rep').onclick=async()=>{if(!user){$('hello').hidden=false;return}const r=await db.rpc('sikayet_et',{n:sec});$('msg').textContent=r.error?'Could not report.':'Thanks. We will review this square.'};
+async function queue(){const r=await db.rpc('bekleyen'),l=$('list');l.textContent='';if(r.error){l.textContent='Could not load.';return}if(!r.data.length){l.textContent='Nothing to review.';return}
+r.data.forEach(k=>{const d=document.createElement('div');d.className='row';const i=new Image(48,48);if(k.img)i.src=k.img;const t=document.createElement('span');t.textContent=`#${k.no} ${k.ad} (${k.sikayet} reports)`;d.append(i,t);
+for(const[ad,ok]of[['Approve',true],['Remove square',false]]){const b=document.createElement('button');b.className='b';b.textContent=ad;b.onclick=async()=>{const x=await db.rpc('karar',{n:k.no,ok});if(x.error){t.textContent='Failed.';return}await load();queue()};d.append(b)}l.append(d)})}
+$('mod').onclick=queue;
+let admin=false;
+async function help(){const l=$('hl');l.textContent='';if(!user){$('hs').textContent='Sign in to send a message and read replies.';return}
+const a=await db.rpc('admin_mi');admin=a.data===true;const r=await db.rpc('destek_listesi');if(r.error){l.textContent='Could not load messages.';return}
+r.data.forEach(m=>{const d=document.createElement('div');d.className='row';const t=document.createElement('p');t.style.cssText='width:100%;margin:0';
+t.textContent=`${m.konu}: ${m.mesaj}`+(m.cevap?` → Reply: ${m.cevap}`:' (waiting for reply)');d.append(t);
+if(admin){const i=document.createElement('input');i.maxLength=500;i.placeholder='Your reply';const b=document.createElement('button');b.className='b';b.type='button';b.textContent='Reply';
+b.onclick=async()=>{if(!i.value.trim())return;const x=await db.rpc('destek_cevapla',{i:m.id,yazi:i.value.trim()});if(x.error){$('hs').textContent='Could not reply.';return}help()};d.append(i,b)}l.append(d)})}
+$('help').ontoggle=()=>{if($('help').open){$('hs').textContent='';help()}};
+$('hf').onsubmit=async e=>{e.preventDefault();if(!user){$('hello').hidden=false;return}
+const r=await db.rpc('destek_gonder',{konu:$('hk').value,mesaj:$('ht').value.trim()});
+if(r.error){$('hs').textContent='Could not send. You may have too many unanswered messages.';return}e.target.reset();$('hs').textContent='Sent. Check back here for the reply.';help()};
+$('goo').onclick=async()=>{const r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)$('hm').textContent='Google sign-in failed.'};
+if(db)fetch(URL_+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(s=>{$('goo').hidden=!(s.external&&s.external.google)}).catch(()=>{});
+load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
+</script></body></html>
