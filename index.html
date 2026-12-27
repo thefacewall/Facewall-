@@ -30,7 +30,7 @@ background:linear-gradient(#0b1038b8,#0b1038e6),conic-gradient(#ff6b6b 25%,#ffd1
 <h2>One wall.<br>A million faces.</h2>
 <p>My dream is to travel the world, discover new cultures and meet new people. Every square helps me get there.</p>
 <p>Claim your square, add your photo and leave your mark.</p>
-<div id="giris"><input id="mail" type="email" placeholder="Your email" aria-label="Your email"><button class="b go" type="button" id="gir">Send sign-in link</button></div>
+<div id="giris"><button class="b" type="button" id="goo" hidden>Continue with Google</button><input id="mail" type="email" placeholder="Your email" aria-label="Your email"><button class="b go" type="button" id="gir">Send sign-in link</button></div>
 <div id="hm" role="status"></div>
 <p><b>No nudity or sexual content. Ever.</b></p>
 <button class="b" type="button" id="gez">Explore the wall</button>
@@ -165,5 +165,7 @@ $('help').ontoggle=()=>{if($('help').open){$('hs').textContent='';help()}};
 $('hf').onsubmit=async e=>{e.preventDefault();if(!user){$('hello').hidden=false;return}
 const r=await db.rpc('destek_gonder',{konu:$('hk').value,mesaj:$('ht').value.trim()});
 if(r.error){$('hs').textContent='Could not send. You may have too many unanswered messages.';return}e.target.reset();$('hs').textContent='Sent. Check back here for the reply.';help()};
+$('goo').onclick=async()=>{const r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)$('hm').textContent='Google sign-in failed.'};
+if(db)fetch(URL_+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(s=>{$('goo').hidden=!(s.external&&s.external.google)}).catch(()=>{});
 load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
 </script></body></html>
