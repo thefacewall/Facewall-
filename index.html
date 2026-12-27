@@ -48,17 +48,18 @@ background:linear-gradient(#0b1038b8,#0b1038e6),conic-gradient(#ff6b6b 25%,#ffd1
 <form id="f" hidden>
 <div class="row"><strong id="sel" style="flex:1"></strong><button class="b" type="button" id="kapat" aria-label="Close">✕</button></div>
 <div class="row"><button class="b go" type="button" id="buy" style="flex:1"></button></div>
+<small>One square per person. Deleting your account removes it, with no refund.</small>
 <div id="ed" hidden>
-<div class="row"><label class="file"><span id="fn">Add image or logo</span><input id="foto" type="file" accept="image/*"></label><input id="ad" placeholder="Or write text" maxlength="30"></div>
+<div class="row"><label class="file"><span id="fn">Add image or logo</span><input id="foto" type="file" accept="image/*"></label><input id="ad" placeholder="Username" maxlength="30" required></div>
 <label><small><input type="checkbox" required> I may use this content, it contains no nudity or sexual content, and I agree to show it publicly.</small></label>
-<div class="row"><button class="b go">Save to my square</button><button class="b" type="button" id="ksil">Remove</button></div>
+<div class="row"><button class="b go">Save to my square</button></div>
 </div>
 <div class="row"><button class="b" type="button" id="pay">Copy link</button><button class="b" type="button" id="rep" hidden>Report</button></div>
 <div id="msg" role="status"></div>
 </form>
 <button class="b" type="button" id="mod" hidden>Moderation</button>
 <div id="list"></div>
-<details><summary>Terms and rules</summary><p>A square lets you show one image, logo or short text on Face Wall. Nudity, sexual or suggestive content, hate, violence, scams and content you have no right to use are forbidden. Every upload is reviewed before others see it.</p></details>
+<details><summary>Terms and rules</summary><p>One square per person, paid once and permanently yours, with your username and a photo or logo. If you delete your account, your square is removed, can be sold again and is not refunded. Nudity, sexual or suggestive content, hate, violence, scams and content you have no right to use are forbidden. Every upload is reviewed before others see it.</p></details>
 <details><summary>Refunds</summary><p>Squares that break the rules are removed without refund. For payment problems, write to us in Help within 14 days. Your legal rights as a consumer are not affected.</p></details>
 <details><summary>Privacy</summary><p>We store your email to sign you in, and your name, text or image to show your square. Reports and help messages are stored so we can handle them. "Delete account" removes your account and squares.</p></details>
 <details id="help"><summary>Help</summary>
@@ -132,16 +133,15 @@ if(db){db.auth.getSession().then(r=>who(r.data.session));db.auth.onAuthStateChan
 $('gir').onclick=async()=>{const email=$('mail').value.trim();if(!db||!email.includes('@')){$('hm').textContent='Enter a valid email.';return}
 const r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});$('hm').textContent=r.error?'Could not send the link. Try again later.':'Check your email for the link.'};
 $('cik').onclick=async()=>{await db.auth.signOut();$('hm').textContent='';$('hello').hidden=false};
-$('hsil').onclick=async()=>{if(!armed){armed=true;$('am').textContent='All your squares will be removed. Tap again to confirm.';return}
+$('hsil').onclick=async()=>{if(!armed){armed=true;$('am').textContent='Your square will be removed and can be sold again. No refund. Tap again to confirm.';return}
 armed=false;const r=await db.rpc('hesap_sil');if(r.error){$('am').textContent='Could not remove.';return}await db.auth.signOut();await load();$('am').textContent='Account deleted.'};
-$('ksil').onclick=async()=>{const r=await db.rpc('kare_sil',{n:sec});if(r.error){$('msg').textContent='Could not remove.';return}await load();pick(sec);$('msg').textContent='Square removed.'};
 $('kapat').onclick=()=>{$('f').hidden=true;sec=null;draw()};
 $('buy').onclick=async()=>{if(!db)return;if(!user){$('hello').hidden=false;return}
 const no=sec,r=await db.from('kareler').insert({no});
-if(r.error){await load();pick(no);$('msg').textContent=r.error.code==='23505'?'Someone just took this square.':'Could not buy. Try again.';return}
+if(r.error){await load();pick(no);$('msg').textContent=r.error.code==='23505'?(r.error.message.includes('tek_kare')?'You already have a square. One per person.':'Someone just took this square.'):'Could not buy. Try again.';return}
 await load();pick(no);$('msg').textContent='It’s yours! Now add an image, logo or text.'};
 $('f').onsubmit=async e=>{e.preventDefault();const m=$('msg'),no=sec,file=$('foto').files[0],yazi=$('ad').value.trim();
-if(!file&&!yazi){m.textContent='Add an image or write some text.';return}
+if(!yazi){m.textContent='Choose a username.';return}
 const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,96,96);
 try{if(file){const p=await createImageBitmap(file),s=Math.min(96/p.width,96/p.height);g.drawImage(p,(96-p.width*s)/2,(96-p.height*s)/2,p.width*s,p.height*s)}
 else{g.fillStyle='#2f43d6';g.fillRect(0,0,96,96);g.fillStyle='#fff';g.font='bold 20px system-ui';g.textAlign='center';g.textBaseline='middle';
