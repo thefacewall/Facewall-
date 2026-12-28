@@ -200,4 +200,19 @@ x.fillStyle='#fff';x.font='bold 100px system-ui';x.fillText(`I’m #${no}`,540,1
 const url=c.toDataURL('image/png');$('kimg').src=url;$('kimg').hidden=false;$('msg').textContent='Press and hold the card to save it.';
 try{const f=new File([await(await fetch(url)).blob()],'facewall-card.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:`I’m #${no} on Face Wall. ${location.origin+location.pathname}#${no}`})}catch(e){}};
 load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
-</script></body></html>
+</script><button id="ab" type="button" aria-label="Open assistant" style="position:fixed;right:14px;bottom:14px;z-index:6;border:0;border-radius:30px;padding:12px 18px;font:bold 15px system-ui;color:#fff;background:linear-gradient(90deg,#6d38ff,#ffa84a)">Ask me</button>
+<div id="ap" hidden style="position:fixed;right:10px;left:10px;bottom:70px;z-index:6;max-width:400px;margin-left:auto;max-height:65vh;overflow:auto;padding:14px;border-radius:16px;border:1px solid #7c4dff;background:#120d33;color:#fff">
+<strong>Face Wall Assistant</strong><p id="aa" role="status">Hi! Tap a question.</p><div id="aq"></div></div>
+<script>
+const QA=[['How do I get a square?','Sign in, tap an empty square and press Buy. Then add your username and a photo or logo.'],
+['How much is it?','$1 for the first 1,000 squares, then $2 up to 5,000, $3 up to 50,000, $4 up to 100,000 and $5 after that. The Buy button shows the current price.'],
+['Can I buy more than one?','No. It is one square per person.'],
+['Why can’t others see my photo?','Every upload is reviewed first. It appears to others after approval.'],
+['Can I delete my square?','Deleting your account removes your square. There is no refund.'],
+['Why can’t I buy yet?','Sales are not open yet. Please check back soon.'],
+['I still need help','Open Help at the bottom of the wall, choose a topic and write to us.']];
+const g_=i=>document.getElementById(i);
+QA.forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.style.cssText='display:block;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #6a4dff;background:#17122f;color:#fff;font:inherit;text-align:left';b.onclick=()=>{g_('aa').textContent=a;g_('ap').scrollTop=0};g_('aq').append(b)});
+g_('ab').onclick=()=>{g_('ap').hidden=!g_('ap').hidden};
+</script>
+</body></html>
