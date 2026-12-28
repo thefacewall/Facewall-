@@ -180,8 +180,16 @@ if(r.error){m.textContent='Could not save. Try again.';return}
 e.target.reset();$('fn').textContent='Add image or logo';await load();pick(no);m.textContent='Saved. Others will see it after approval.'};
 $('rep').onclick=async()=>{if(!user){$('hello').hidden=false;return}const r=await db.rpc('sikayet_et',{n:sec});$('msg').textContent=r.error?'Could not report.':'Thanks. We will review this square.'};
 async function queue(){const r=await db.rpc('bekleyen'),l=$('list');l.textContent='';if(r.error){l.textContent='Could not load.';return}if(!r.data.length){l.textContent='Nothing to review.';return}
-r.data.forEach(k=>{const d=document.createElement('div');d.className='row';const i=new Image(48,48);if(k.img)i.src=k.img;const t=document.createElement('span');t.textContent=`#${k.no} ${k.ad} (${k.sikayet} reports)`;d.append(i,t);
-for(const[ad,ok]of[['Approve',true],['Remove square',false]]){const b=document.createElement('button');b.className='b';b.textContent=ad;b.onclick=async()=>{const x=await db.rpc('karar',{n:k.no,ok});if(x.error){t.textContent='Failed.';return}await load();queue()};d.append(b)}l.append(d)})}
+const bad=new Set(),grid=document.createElement('div'),ok=document.createElement('button'),del=document.createElement('button'),note=document.createElement('p');let sure=false;
+grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0';ok.className='b go';del.className='b';ok.type=del.type='button';
+const count=()=>{sure=false;ok.textContent=`Approve ${r.data.length-bad.size} unmarked`;del.textContent=`Remove ${bad.size} marked`;del.hidden=!bad.size};
+r.data.forEach(k=>{const t=document.createElement('button');t.type='button';t.className='b';t.style.cssText='padding:4px;overflow:hidden;font-size:12px';
+if(k.img){const i=new Image();i.src=k.img;i.style.width='100%';t.append(i)}const s=document.createElement('div');s.textContent=`#${k.no} ${k.ad}`+(k.sikayet?` ⚠ ${k.sikayet}`:'');t.append(s);
+t.onclick=()=>{bad.has(k)?bad.delete(k):bad.add(k);t.style.outline=bad.has(k)?'4px solid #ff4d4d':'';t.setAttribute('aria-pressed',bad.has(k));count()};grid.append(t)});
+ok.onclick=async()=>{ok.disabled=true;const x=await db.rpc('karar_toplu',{liste:r.data.filter(k=>!bad.has(k)).map(k=>({no:k.no,ad:k.ad,img:k.img}))});ok.disabled=false;if(x.error){note.textContent='Could not approve.';return}
+await load();if(!bad.size){queue();return}note.textContent=`Approved ${x.data}. Now remove the marked ones.`;ok.hidden=true};
+del.onclick=async()=>{if(!sure){sure=true;del.textContent=`Tap again to remove ${bad.size}`;return}del.disabled=true;for(const k of bad){const x=await db.rpc('karar',{n:k.no,ok:false});if(x.error){note.textContent='Could not remove.';del.disabled=false;return}}await load();queue()};
+count();l.append('Tap a bad one to mark it red.',grid,ok,del,note)}
 $('mod').onclick=queue;
 let admin=false;
 async function help(){const l=$('hl');l.textContent='';if(!user){$('hs').textContent='Sign in to send a message and read replies.';return}
