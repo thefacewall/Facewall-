@@ -107,6 +107,8 @@ cx.setTransform(1,0,0,1,0,0);cx.fillStyle=col('--cell');cx.fillRect(0,0,1000,100
 cx.strokeStyle=col('--line');cx.lineWidth=Math.min(1,1/z);cx.beginPath();for(let i=0;i<=100;i++){cx.moveTo(i*10,0);cx.lineTo(i*10,1000);cx.moveTo(0,i*10);cx.lineTo(1000,i*10)}cx.stroke();
 const at=no=>{const i=no-page*N-1;return[i%100*10,Math.floor(i/100)*10]};
 for(const no in data){const k=data[no],[x,y]=at(+no);if(k.img){let p=pics[k.img];if(!p){p=pics[k.img]=new Image();p.onload=draw;p.src=k.img}if(p.complete)cx.drawImage(p,x,y,10,10)}else{cx.fillStyle=col('--line');cx.fillRect(x,y,10,10)}}
+if(z>=6){cx.save();cx.setTransform(1,0,0,1,0,0);const w=10*z,b=w*.22;cx.font=`bold ${b*.72}px system-ui`;cx.textAlign='center';cx.textBaseline='middle';
+for(const no in data){const k=data[no];if(!k.ad)continue;const[x,y]=at(+no),sx=x*z+ox,sy=y*z+oy;if(sx>1000||sy>1000||sx+w<0||sy+w<0)continue;cx.fillStyle='#000b';cx.fillRect(sx,sy+w-b,w,b);cx.fillStyle='#fff';cx.fillText(k.ad,sx+w/2,sy+w-b/2,w*.94)}cx.restore()}
 if(sec>page*N&&sec<=(page+1)*N){const[x,y]=at(sec);cx.strokeStyle=col('--hot');cx.lineWidth=2.5/z+.5;cx.strokeRect(x,y,10,10)}
 $('pg').textContent=`${page*N+1} – ${(page+1)*N}`}
 const pts=new Map();let moved=0;
@@ -194,7 +196,7 @@ const bg=x.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#0c0a26');bg.addC
 x.textAlign='center';x.fillStyle='#fff';x.font='bold 110px system-ui';x.fillText('Face Wall',540,260);x.font='56px system-ui';x.fillText('One wall. A million faces.',540,360);
 x.fillStyle='#fff';x.fillRect(228,498,624,624);
 if(k&&k.img){const i=new Image();i.src=k.img;try{await i.decode();x.drawImage(i,240,510,600,600)}catch(e){}}else{x.fillStyle='#6d28ff';x.fillRect(240,510,600,600)}
-x.fillStyle='#fff';x.font='bold 100px system-ui';x.fillText(`I’m #${no}`,540,1280);x.font='56px system-ui';x.fillText('Where will your face be?',540,1400);x.font='40px system-ui';x.fillText((location.host+location.pathname).replace(/\/$/,''),540,1780);
+x.fillStyle='#fff';x.font='bold 100px system-ui';x.fillText(`I’m #${no}`,540,1280);if(k&&k.ad){x.font='bold 60px system-ui';x.fillText(k.ad,540,1180,900);x.font='bold 100px system-ui'}x.font='56px system-ui';x.fillText('Where will your face be?',540,1400);x.font='40px system-ui';x.fillText((location.host+location.pathname).replace(/\/$/,''),540,1780);
 const url=c.toDataURL('image/png');$('kimg').src=url;$('kimg').hidden=false;$('msg').textContent='Press and hold the card to save it.';
 try{const f=new File([await(await fetch(url)).blob()],'facewall-card.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:`I’m #${no} on Face Wall. ${location.origin+location.pathname}#${no}`})}catch(e){}};
 load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
