@@ -75,6 +75,8 @@ summary::marker{color:#b79cff}
 <div class="row"><button class="b go">Save to my square</button></div>
 </div>
 <div class="row"><button class="b" type="button" id="pay">Copy link</button><button class="b" type="button" id="rep" hidden>Report</button></div>
+<div class="row"><button class="b go" type="button" id="kart" hidden style="flex:1">Share my card</button></div>
+<img id="kimg" alt="Your share card. Press and hold to save." hidden style="width:100%;max-width:320px;display:block;margin:8px auto">
 <div id="msg" role="status"></div>
 </form>
 <button class="b" type="button" id="mod" hidden>Moderation</button>
@@ -129,7 +131,7 @@ const price=()=>cnt<1000?1:cnt<5000?2:cnt<50000?3:cnt<100000?4:5;
 function pick(no){sec=no;const k=data[no],mine=!!(k&&k.benim);$('f').hidden=false;$('msg').textContent='';
 $('sel').textContent=`Square #${no}`+(!k?'':mine?' is yours':': '+(k.ad||'taken'));
 $('buy').hidden=!!k;$('buy').textContent=user?`Buy for $${price()}`:`Sign in to buy for $${price()}`;
-$('ed').hidden=!mine;$('rep').hidden=!(k&&!mine&&(k.img||k.ad));history.replaceState(null,'','#'+no);draw()}
+$('ed').hidden=!mine;$('kart').hidden=!mine;$('kimg').hidden=true;$('rep').hidden=!(k&&!mine&&(k.img||k.ad));history.replaceState(null,'','#'+no);draw()}
 async function go(no){if(!(no>=1&&no<=TOP))return;page=Math.floor((no-1)/N);await load();pick(no);{const i=(no-1)%N;z=8;ox=500-(i%100*10+5)*z;oy=500-(Math.floor(i/100)*10+5)*z;draw();cv.scrollIntoView({block:'center'})}}
 $('on').onclick=()=>{if(page>0){page--;load()}};
 $('ar').onclick=()=>{if((page+1)*N<TOP){page++;load()}};
@@ -187,5 +189,13 @@ const r=await db.rpc('destek_gonder',{konu:$('hk').value,mesaj:$('ht').value.tri
 if(r.error){$('hs').textContent='Could not send. You may have too many unanswered messages.';return}e.target.reset();$('hs').textContent='Sent. Check back here for the reply.';help()};
 $('goo').onclick=async()=>{const r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)$('hm').textContent='Google sign-in failed.'};
 if(db)fetch(URL_+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(s=>{$('goo').hidden=!(s.external&&s.external.google)}).catch(()=>{});
+$('kart').onclick=async()=>{const k=data[sec],no=sec,c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+const bg=x.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#0c0a26');bg.addColorStop(.6,'#3b1a78');bg.addColorStop(1,'#ff9a45');x.fillStyle=bg;x.fillRect(0,0,1080,1920);
+x.textAlign='center';x.fillStyle='#fff';x.font='bold 110px system-ui';x.fillText('Face Wall',540,260);x.font='56px system-ui';x.fillText('One wall. A million faces.',540,360);
+x.fillStyle='#fff';x.fillRect(228,498,624,624);
+if(k&&k.img){const i=new Image();i.src=k.img;try{await i.decode();x.drawImage(i,240,510,600,600)}catch(e){}}else{x.fillStyle='#6d28ff';x.fillRect(240,510,600,600)}
+x.fillStyle='#fff';x.font='bold 100px system-ui';x.fillText(`I’m #${no}`,540,1280);x.font='56px system-ui';x.fillText('Where will your face be?',540,1400);x.font='40px system-ui';x.fillText((location.host+location.pathname).replace(/\/$/,''),540,1780);
+const url=c.toDataURL('image/png');$('kimg').src=url;$('kimg').hidden=false;$('msg').textContent='Press and hold the card to save it.';
+try{const f=new File([await(await fetch(url)).blob()],'facewall-card.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:`I’m #${no} on Face Wall. ${location.origin+location.pathname}#${no}`})}catch(e){}};
 load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
 </script></body></html>
