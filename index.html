@@ -144,7 +144,7 @@ const a={data:[]};for(let s=0;;s+=1000){const r=await db.from('duvar').select('n
 const c=await db.from('duvar').select('*',{count:'exact',head:true});
 if(a.error||c.error){$('info').textContent='Could not load the wall. Refresh the page.';return}
 cnt=c.count;data={};a.data.forEach(k=>data[k.no]=k);$('info').textContent=`${c.count} squares claimed out of ${TOP.toLocaleString('en')} in total.`;draw()}
-const price=()=>cnt<1000?1:cnt<5000?2:cnt<50000?3:cnt<100000?4:5;
+const price=()=>cnt<500000?5:10;
 function pick(no){sec=no;const k=data[no],mine=!!(k&&k.benim);$('f').hidden=false;$('msg').textContent='';
 $('sel').textContent=`Square #${no}`+(!k?'':mine?' is yours':': '+(k.ad||'taken'));
 $('buy').hidden=!!k;$('buy').textContent=user?`Buy for $${price()}`:`Sign in to buy for $${price()}`;
@@ -228,7 +228,7 @@ load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
 <strong>Face Wall Assistant</strong><p id="aa" role="status">Hi! Tap a question.</p><div id="aq"></div></div>
 <script>
 const QA=[['How do I get a square?','Sign in, tap an empty square and press Buy. Then add your username and a photo or logo.'],
-['How much is it?','$1 for the first 1,000 squares, then $2 up to 5,000, $3 up to 50,000, $4 up to 100,000 and $5 after that. The Buy button shows the current price.'],
+['How much is it?','$5 for the first 500,000 squares, $10 for the remaining 500,000. The Buy button shows the current price.'],
 ['Can I buy more than one?','No. It is one square per person.'],
 ['Why can’t others see my photo?','Every upload is reviewed first. It appears to others after approval.'],
 ['Can I delete my square?','Deleting your account removes your square. There is no refund.'],
