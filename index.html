@@ -244,38 +244,38 @@ const g_=i=>document.getElementById(i);
 QA.forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.style.cssText='display:block;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #6a4dff;background:#17122f;color:#fff;font:inherit;text-align:left';b.onclick=()=>{g_('aa').textContent=a;g_('ap').scrollTop=0};g_('aq').append(b)});
 g_('ab').onclick=()=>{g_('ap').hidden=!g_('ap').hidden};
 </script>
-<select id="lang" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option></select>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="zh">中文</option></select>
 <script>
 const T={
-'Get your free square':['Ücretsiz kareni al','Gratis-Feld sichern','Consigue tu casilla gratis'],
-'Sign in to get your free square':['Ücretsiz kare için giriş yap','Für dein Gratis-Feld anmelden','Entra para tu casilla gratis'],
-'One wall.':['Tek bir duvar.','Eine Wand.','Un muro.'],
-'A million faces.':['Bir milyon yüz.','Eine Million Gesichter.','Un millón de caras.'],
-'My dream is to travel the world, discover new cultures and meet new people. Every face is a new friend from somewhere in the world.':['Hayalim dünyayı gezmek, yeni kültürler keşfetmek ve yeni insanlarla tanışmak. Her yüz dünyanın bir yerinden yeni bir arkadaş.','Mein Traum ist es, die Welt zu bereisen, neue Kulturen zu entdecken und neue Menschen kennenzulernen. Jedes Gesicht ist ein neuer Freund aus der Welt.','Mi sueño es viajar por el mundo, descubrir culturas y conocer gente. Cada cara es un nuevo amigo del mundo.'],
-'Claim your square, add your photo and leave your mark.':['Kareni al, fotoğrafını ekle ve izini bırak.','Sichere dein Feld, lade dein Foto hoch und hinterlasse deine Spur.','Consigue tu casilla, añade tu foto y deja tu huella.'],
-'Continue with Google':['Google ile devam et','Weiter mit Google','Continuar con Google'],
-'or':['veya','oder','o'],
-'Your email':['E-postan','Deine E-Mail','Tu correo'],
-'Send sign-in link':['Giriş linki gönder','Anmeldelink senden','Enviar enlace'],
-'No nudity or sexual content. Ever.':['Çıplaklık ve cinsel içerik kesinlikle yasak.','Keine Nacktheit oder sexuellen Inhalte.','Prohibido el desnudo y contenido sexual.'],
-'Explore the wall':['Duvarı keşfet','Wand ansehen','Explorar el muro'],
-'Enter the wall':['Duvara gir','Zur Wand','Entrar al muro'],
-'Search':['Ara','Suchen','Buscar'],
-'Search a name or square number':['İsim veya kare numarası ara','Name oder Feldnummer','Nombre o número'],
-'Previous':['Önceki','Zurück','Anterior'],'Next':['Sonraki','Weiter','Siguiente'],
-'Sign out':['Çıkış yap','Abmelden','Salir'],'Delete account':['Hesabı sil','Konto löschen','Borrar cuenta'],
-'Copy link':['Linki kopyala','Link kopieren','Copiar enlace'],'Report':['Şikâyet et','Melden','Denunciar'],
-'Username':['Kullanıcı adı','Benutzername','Nombre de usuario'],
-'Add image or logo':['Görsel veya logo ekle','Bild oder Logo','Añadir imagen o logo'],
-'Save to my square':['Kareme kaydet','Speichern','Guardar'],
-'Share my card':['Kartımı paylaş','Karte teilen','Compartir mi tarjeta'],
-'I may use this content, it contains no nudity or sexual content, and I agree to show it publicly.':['Bu içeriği kullanma hakkım var, çıplaklık veya cinsel içerik yok ve herkese gösterilmesini kabul ediyorum.','Ich darf diesen Inhalt nutzen, er ist nicht sexuell, und er darf öffentlich gezeigt werden.','Puedo usar este contenido, no es sexual y acepto mostrarlo públicamente.'],
-'One square per person. Deleting your account removes it.':['Kişi başı bir kare. Hesabını silersen kare de silinir.','Ein Feld pro Person. Beim Löschen des Kontos entfällt es.','Una casilla por persona. Si borras tu cuenta, se elimina.'],
-'Terms and rules':['Şartlar ve kurallar','Regeln','Condiciones'],'Refunds':['İadeler','Erstattungen','Reembolsos'],'Privacy':['Gizlilik','Datenschutz','Privacidad'],'Help':['Yardım','Hilfe','Ayuda'],'Send':['Gönder','Senden','Enviar']};
-const R=[[/^Square #(\d+)(.*)$/,['Kare #','Feld #','Casilla #']],[/^Buy for (\$\d+)$/,[p=>p+' ile satın al',p=>'Für '+p+' kaufen',p=>'Comprar por '+p]],[/^Sign in to buy for (\$\d+)$/,[p=>p+' için giriş yap',p=>'Anmelden und für '+p+' kaufen',p=>'Entra para comprar por '+p]],[/^([\d,]+) squares claimed.*$/,[n=>n+' / 1.000.000 kare alındı.',n=>n+' / 1.000.000 Felder vergeben.',n=>n+' / 1.000.000 casillas ocupadas.']]];
-const sel=document.getElementById('lang');let L='en';try{L=localStorage.getItem('lang')||navigator.language.slice(0,2)}catch(e){}if(!['en','tr','de','es'].includes(L))L='en';sel.value=L;
-function tr(s){const k=s.trim(),i=['tr','de','es'].indexOf(L);if(i<0||!k)return s;if(T[k])return s.replace(k,()=>T[k][i]);
-for(const[re,f]of R){const m=k.match(re);if(m)return typeof f[i]==='function'?f[i](m[1]):f[i]+m[1]+m[2].replace(' is yours',[' senin',' gehört dir',' es tuya'][i])}return s}
+'Get your free square':['Ücretsiz kareni al','Gratis-Feld sichern','Consigue tu casilla gratis','免费领取方格'],
+'Sign in to get your free square':['Ücretsiz kare için giriş yap','Für dein Gratis-Feld anmelden','Entra para tu casilla gratis','登录后免费领取方格'],
+'One wall.':['Tek bir duvar.','Eine Wand.','Un muro.','一面墙。'],
+'A million faces.':['Bir milyon yüz.','Eine Million Gesichter.','Un millón de caras.','一百万张面孔。'],
+'My dream is to travel the world, discover new cultures and meet new people. Every face is a new friend from somewhere in the world.':['Hayalim dünyayı gezmek, yeni kültürler keşfetmek ve yeni insanlarla tanışmak. Her yüz dünyanın bir yerinden yeni bir arkadaş.','Mein Traum ist es, die Welt zu bereisen, neue Kulturen zu entdecken und neue Menschen kennenzulernen. Jedes Gesicht ist ein neuer Freund aus der Welt.','Mi sueño es viajar por el mundo, descubrir culturas y conocer gente. Cada cara es un nuevo amigo del mundo.','我的梦想是环游世界，探索新文化，结识新朋友。每一张脸都是来自世界某处的新朋友。'],
+'Claim your square, add your photo and leave your mark.':['Kareni al, fotoğrafını ekle ve izini bırak.','Sichere dein Feld, lade dein Foto hoch und hinterlasse deine Spur.','Consigue tu casilla, añade tu foto y deja tu huella.','领取你的方格，添加照片，留下你的足迹。'],
+'Continue with Google':['Google ile devam et','Weiter mit Google','Continuar con Google','使用 Google 继续'],
+'or':['veya','oder','o','或'],
+'Your email':['E-postan','Deine E-Mail','Tu correo','你的邮箱'],
+'Send sign-in link':['Giriş linki gönder','Anmeldelink senden','Enviar enlace','发送登录链接'],
+'No nudity or sexual content. Ever.':['Çıplaklık ve cinsel içerik kesinlikle yasak.','Keine Nacktheit oder sexuellen Inhalte.','Prohibido el desnudo y contenido sexual.','严禁裸露和色情内容。'],
+'Explore the wall':['Duvarı keşfet','Wand ansehen','Explorar el muro','浏览照片墙'],
+'Enter the wall':['Duvara gir','Zur Wand','Entrar al muro','进入照片墙'],
+'Search':['Ara','Suchen','Buscar','搜索'],
+'Search a name or square number':['İsim veya kare numarası ara','Name oder Feldnummer','Nombre o número','搜索名字或编号'],
+'Previous':['Önceki','Zurück','Anterior','上一页'],'Next':['Sonraki','Weiter','Siguiente','下一页'],
+'Sign out':['Çıkış yap','Abmelden','Salir','退出'],'Delete account':['Hesabı sil','Konto löschen','Borrar cuenta','删除账户'],
+'Copy link':['Linki kopyala','Link kopieren','Copiar enlace','复制链接'],'Report':['Şikâyet et','Melden','Denunciar','举报'],
+'Username':['Kullanıcı adı','Benutzername','Nombre de usuario','用户名'],
+'Add image or logo':['Görsel veya logo ekle','Bild oder Logo','Añadir imagen o logo','添加图片或标志'],
+'Save to my square':['Kareme kaydet','Speichern','Guardar','保存'],
+'Share my card':['Kartımı paylaş','Karte teilen','Compartir mi tarjeta','分享我的卡片'],
+'I may use this content, it contains no nudity or sexual content, and I agree to show it publicly.':['Bu içeriği kullanma hakkım var, çıplaklık veya cinsel içerik yok ve herkese gösterilmesini kabul ediyorum.','Ich darf diesen Inhalt nutzen, er ist nicht sexuell, und er darf öffentlich gezeigt werden.','Puedo usar este contenido, no es sexual y acepto mostrarlo públicamente.','我有权使用此内容，内容不含裸露或色情，并同意公开展示。'],
+'One square per person. Deleting your account removes it.':['Kişi başı bir kare. Hesabını silersen kare de silinir.','Ein Feld pro Person. Beim Löschen des Kontos entfällt es.','Una casilla por persona. Si borras tu cuenta, se elimina.','每人一个方格。删除账户后方格也会删除。'],
+'Terms and rules':['Şartlar ve kurallar','Regeln','Condiciones','条款和规则'],'Refunds':['İadeler','Erstattungen','Reembolsos'],'Privacy':['Gizlilik','Datenschutz','Privacidad','隐私'],'Help':['Yardım','Hilfe','Ayuda','帮助'],'Send':['Gönder','Senden','Enviar','发送']};
+const R=[[/^Square #(\d+)(.*)$/,['Kare #','Feld #','Casilla #','方格 #']],[/^Buy for (\$\d+)$/,[p=>p+' ile satın al',p=>'Für '+p+' kaufen',p=>'Comprar por '+p,p=>p]],[/^Sign in to buy for (\$\d+)$/,[p=>p+' için giriş yap',p=>'Anmelden und für '+p+' kaufen',p=>'Entra para comprar por '+p,p=>p]],[/^([\d,]+) squares claimed.*$/,[n=>n+' / 1.000.000 kare alındı.',n=>n+' / 1.000.000 Felder vergeben.',n=>n+' / 1.000.000 casillas ocupadas.',n=>'已领取 '+n+' / 1,000,000 个方格。']]];
+const sel=document.getElementById('lang');let L='en';try{L=localStorage.getItem('lang')||navigator.language.slice(0,2)}catch(e){}if(!['en','tr','de','es','zh'].includes(L))L='en';sel.value=L;
+function tr(s){const k=s.trim(),i=['tr','de','es','zh'].indexOf(L);if(i<0||!k)return s;if(T[k])return s.replace(k,()=>T[k][i]);
+for(const[re,f]of R){const m=k.match(re);if(m)return typeof f[i]==='function'?f[i](m[1]):f[i]+m[1]+m[2].replace(' is yours',[' senin',' gehört dir',' es tuya',' 是你的'][i])}return s}
 function ap(o,get,set,key){const v=get();if(v!==o[key+'o'])o[key+'e']=v;const n=tr(o[key+'e']);o[key+'o']=n;if(n!==v)set(n)}
 function run(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n;if(t.parentNode.tagName!=='SCRIPT')ap(t,()=>t.nodeValue,v=>t.nodeValue=v,'t')}
 document.querySelectorAll('[placeholder]').forEach(e=>ap(e,()=>e.placeholder,v=>e.placeholder=v,'p'))}
