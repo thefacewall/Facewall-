@@ -63,7 +63,7 @@ main{padding-top:48px}
 </style></head><body><section id="hello">
 <div class="card">
 <h2>One wall.<br><span>A million faces.</span></h2>
-<p>My dream is to travel the world, discover new cultures and meet new people. Every square helps me get there.</p>
+<p>My dream is to travel the world, discover new cultures and meet new people. Every face is a new friend from somewhere in the world.</p>
 <p>Claim your square, add your photo and leave your mark.</p>
 <div class="box"><div id="giris"><button class="b" type="button" id="goo" hidden>Continue with Google</button><div class="or">or</div><input id="mail" type="email" placeholder="Your email" aria-label="Your email"><button class="b go" type="button" id="gir">Send sign-in link</button></div>
 <div id="hm" role="status"></div>
@@ -83,7 +83,7 @@ main{padding-top:48px}
 <form id="f" hidden>
 <div class="row"><strong id="sel" style="flex:1"></strong><button class="b" type="button" id="kapat" aria-label="Close">✕</button></div>
 <div class="row"><button class="b go" type="button" id="buy" style="flex:1"></button></div>
-<small>One square per person. Deleting your account removes it, with no refund.</small>
+<small>One square per person. Deleting your account removes it.</small>
 <div id="ed" hidden>
 <div class="row"><label class="file"><span id="fn">Add image or logo</span><input id="foto" type="file" accept="image/*"></label><input id="ad" placeholder="Username" maxlength="30" required></div>
 <label><small><input type="checkbox" required> I may use this content, it contains no nudity or sexual content, and I agree to show it publicly.</small></label>
@@ -96,8 +96,8 @@ main{padding-top:48px}
 </form>
 <button class="b" type="button" id="mod" hidden>Moderation</button>
 <div id="list"></div>
-<details><summary>Terms and rules</summary><p>One square per person, paid once and permanently yours, with your username and a photo or logo. If you delete your account, your square is removed, can be sold again and is not refunded. Nudity, sexual or suggestive content, hate, violence, scams and content you have no right to use are forbidden. Every upload is reviewed before others see it.</p></details>
-<details><summary>Refunds</summary><p>Squares that break the rules are removed without refund. For payment problems, write to us in Help within 14 days. Your legal rights as a consumer are not affected.</p></details>
+<details><summary>Terms and rules</summary><p>One square per person, free and yours to keep, with your username and a photo or logo. If you delete your account, your square is removed and someone else can take it. Nudity, sexual or suggestive content, hate, violence, scams and content you have no right to use are forbidden. Every upload is reviewed before others see it.</p></details>
+
 <details><summary>Privacy</summary><p>We store your email to sign you in, and your name, text or image to show your square. Reports and help messages are stored so we can handle them. "Delete account" removes your account and squares.</p></details>
 <details id="help"><summary>Help</summary>
 <form id="hf">
@@ -147,7 +147,7 @@ cnt=c.count;data={};a.data.forEach(k=>data[k.no]=k);$('info').textContent=`${c.c
 const price=()=>cnt<500000?5:10;
 function pick(no){sec=no;const k=data[no],mine=!!(k&&k.benim);$('f').hidden=false;$('msg').textContent='';
 $('sel').textContent=`Square #${no}`+(!k?'':mine?' is yours':': '+(k.ad||'taken'));
-$('buy').hidden=!!k;$('buy').textContent=user?`Buy for $${price()}`:`Sign in to buy for $${price()}`;
+$('buy').hidden=!!k;$('buy').textContent=user?'Get your free square':'Sign in to get your free square';
 $('ed').hidden=!mine;$('kart').hidden=!mine;$('kimg').hidden=true;$('rep').hidden=!(k&&!mine&&(k.img||k.ad));history.replaceState(null,'','#'+no);draw()}
 async function go(no){if(!(no>=1&&no<=TOP))return;page=Math.floor((no-1)/N);await load();pick(no);{const i=(no-1)%N;z=8;ox=500-(i%100*10+5)*z;oy=500-(Math.floor(i/100)*10+5)*z;draw();cv.scrollIntoView({block:'center'})}}
 $('on').onclick=()=>{if(page>0){page--;load()}};
@@ -172,7 +172,7 @@ if(db){db.auth.getSession().then(r=>who(r.data.session));db.auth.onAuthStateChan
 $('gir').onclick=async()=>{const email=$('mail').value.trim();if(!db||!email.includes('@')){$('hm').textContent='Enter a valid email.';return}
 const r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});$('hm').textContent=r.error?'Could not send the link. Try again later.':'Check your email for the link.'};
 $('cik').onclick=async()=>{await db.auth.signOut();$('hm').textContent='';$('hello').hidden=false};
-$('hsil').onclick=async()=>{if(!armed){armed=true;$('am').textContent='Your square will be removed and can be sold again. No refund. Tap again to confirm.';return}
+$('hsil').onclick=async()=>{if(!armed){armed=true;$('am').textContent='Your square will be removed and someone else can take it. Tap again to confirm.';return}
 armed=false;const r=await db.rpc('hesap_sil');if(r.error){$('am').textContent='Could not remove.';return}await db.auth.signOut();await load();$('am').textContent='Account deleted.'};
 $('kapat').onclick=()=>{$('f').hidden=true;sec=null;draw()};
 $('buy').onclick=async()=>{if(!db)return;if(!user){$('hello').hidden=false;return}
@@ -227,12 +227,12 @@ load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
 <div id="ap" hidden style="position:fixed;right:10px;left:10px;bottom:70px;z-index:6;max-width:400px;margin-left:auto;max-height:65vh;overflow:auto;padding:14px;border-radius:16px;border:1px solid #7c4dff;background:#120d33;color:#fff">
 <strong>Face Wall Assistant</strong><p id="aa" role="status">Hi! Tap a question.</p><div id="aq"></div></div>
 <script>
-const QA=[['How do I get a square?','Sign in, tap an empty square and press Buy. Then add your username and a photo or logo.'],
-['How much is it?','$5 for the first 500,000 squares, $10 for the remaining 500,000. The Buy button shows the current price.'],
-['Can I buy more than one?','No. It is one square per person.'],
+const QA=[['How do I get a square?','Sign in, tap an empty square and press Get your free square. Then add your username and a photo or logo.'],
+['How much is it?','It is free. One square per person.'],
+['Can I get more than one?','No. It is one square per person.'],
 ['Why can’t others see my photo?','Every upload is reviewed first. It appears to others after approval.'],
-['Can I delete my square?','Deleting your account removes your square. There is no refund.'],
-['Why can’t I buy yet?','Sales are not open yet. Please check back soon.'],
+['Can I delete my square?','Deleting your account removes your square.'],
+
 ['I still need help','Open Help at the bottom of the wall, choose a topic and write to us.']];
 const g_=i=>document.getElementById(i);
 QA.forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.style.cssText='display:block;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #6a4dff;background:#17122f;color:#fff;font:inherit;text-align:left';b.onclick=()=>{g_('aa').textContent=a;g_('ap').scrollTop=0};g_('aq').append(b)});
@@ -241,9 +241,11 @@ g_('ab').onclick=()=>{g_('ap').hidden=!g_('ap').hidden};
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option></select>
 <script>
 const T={
+'Get your free square':['Ücretsiz kareni al','Gratis-Feld sichern','Consigue tu casilla gratis'],
+'Sign in to get your free square':['Ücretsiz kare için giriş yap','Für dein Gratis-Feld anmelden','Entra para tu casilla gratis'],
 'One wall.':['Tek bir duvar.','Eine Wand.','Un muro.'],
 'A million faces.':['Bir milyon yüz.','Eine Million Gesichter.','Un millón de caras.'],
-'My dream is to travel the world, discover new cultures and meet new people. Every square helps me get there.':['Hayalim dünyayı gezmek, yeni kültürler keşfetmek ve yeni insanlarla tanışmak. Her kare beni buna yaklaştırıyor.','Mein Traum ist es, die Welt zu bereisen, neue Kulturen zu entdecken und neue Menschen kennenzulernen. Jedes Feld bringt mich näher.','Mi sueño es viajar por el mundo, descubrir culturas y conocer gente. Cada casilla me acerca.'],
+'My dream is to travel the world, discover new cultures and meet new people. Every face is a new friend from somewhere in the world.':['Hayalim dünyayı gezmek, yeni kültürler keşfetmek ve yeni insanlarla tanışmak. Her yüz dünyanın bir yerinden yeni bir arkadaş.','Mein Traum ist es, die Welt zu bereisen, neue Kulturen zu entdecken und neue Menschen kennenzulernen. Jedes Gesicht ist ein neuer Freund aus der Welt.','Mi sueño es viajar por el mundo, descubrir culturas y conocer gente. Cada cara es un nuevo amigo del mundo.'],
 'Claim your square, add your photo and leave your mark.':['Kareni al, fotoğrafını ekle ve izini bırak.','Sichere dein Feld, lade dein Foto hoch und hinterlasse deine Spur.','Consigue tu casilla, añade tu foto y deja tu huella.'],
 'Continue with Google':['Google ile devam et','Weiter mit Google','Continuar con Google'],
 'or':['veya','oder','o'],
@@ -262,7 +264,7 @@ const T={
 'Save to my square':['Kareme kaydet','Speichern','Guardar'],
 'Share my card':['Kartımı paylaş','Karte teilen','Compartir mi tarjeta'],
 'I may use this content, it contains no nudity or sexual content, and I agree to show it publicly.':['Bu içeriği kullanma hakkım var, çıplaklık veya cinsel içerik yok ve herkese gösterilmesini kabul ediyorum.','Ich darf diesen Inhalt nutzen, er ist nicht sexuell, und er darf öffentlich gezeigt werden.','Puedo usar este contenido, no es sexual y acepto mostrarlo públicamente.'],
-'One square per person. Deleting your account removes it, with no refund.':['Kişi başı bir kare. Hesabını silersen kare de silinir, para iadesi yapılmaz.','Ein Feld pro Person. Beim Löschen des Kontos entfällt es ohne Erstattung.','Una casilla por persona. Si borras tu cuenta, se elimina sin reembolso.'],
+'One square per person. Deleting your account removes it.':['Kişi başı bir kare. Hesabını silersen kare de silinir.','Ein Feld pro Person. Beim Löschen des Kontos entfällt es.','Una casilla por persona. Si borras tu cuenta, se elimina.'],
 'Terms and rules':['Şartlar ve kurallar','Regeln','Condiciones'],'Refunds':['İadeler','Erstattungen','Reembolsos'],'Privacy':['Gizlilik','Datenschutz','Privacidad'],'Help':['Yardım','Hilfe','Ayuda'],'Send':['Gönder','Senden','Enviar']};
 const R=[[/^Square #(\d+)(.*)$/,['Kare #','Feld #','Casilla #']],[/^Buy for (\$\d+)$/,[p=>p+' ile satın al',p=>'Für '+p+' kaufen',p=>'Comprar por '+p]],[/^Sign in to buy for (\$\d+)$/,[p=>p+' için giriş yap',p=>'Anmelden und für '+p+' kaufen',p=>'Entra para comprar por '+p]],[/^([\d,]+) squares claimed.*$/,[n=>n+' / 1.000.000 kare alındı.',n=>n+' / 1.000.000 Felder vergeben.',n=>n+' / 1.000.000 casillas ocupadas.']]];
 const sel=document.getElementById('lang');let L='en';try{L=localStorage.getItem('lang')||navigator.language.slice(0,2)}catch(e){}if(!['en','tr','de','es'].includes(L))L='en';sel.value=L;
