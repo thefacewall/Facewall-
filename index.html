@@ -95,10 +95,12 @@ main{padding-top:48px}
 <div id="msg" role="status"></div>
 </form>
 <button class="b" type="button" id="mod" hidden>Moderation</button>
+<button class="b" type="button" id="ist" hidden>Visitors and members</button>
+<div id="stat" role="status"></div>
 <div id="list"></div>
 <details><summary>Terms and rules</summary><p>One square per person, free and yours to keep, with your username and a photo or logo. If you delete your account, your square is removed and someone else can take it. Nudity, sexual or suggestive content, hate, violence, scams and content you have no right to use are forbidden. Every upload is reviewed before others see it.</p></details>
 
-<details><summary>Privacy</summary><p>We store your email to sign you in, and your name, text or image to show your square. Reports and help messages are stored so we can handle them. "Delete account" removes your account and squares.</p></details>
+<details><summary>Privacy</summary><p>We store your email to sign you in, and your name, text or image to show your square. Reports and help messages are stored so we can handle them. We count daily visits without storing who you are. The site owner can see members’ names. "Delete account" removes your account and squares.</p></details>
 <details id="help"><summary>Help</summary>
 <form id="hf">
 <div class="row"><select class="b" id="hk" aria-label="Topic"><option>Payment problem</option><option>My square or image</option><option>Sign-in or account</option><option>Bug</option><option>Other</option></select></div>
@@ -167,7 +169,7 @@ e.target.reset();$('fn').textContent='Choose photo';await load();pick(no);m.text
 let user=null,armed=false;
 $('gez').onclick=()=>$('hello').hidden=true;
 if(location.hash.length>1)$('hello').hidden=true;
-function who(s){user=s&&s.user;$('mod').hidden=true;$('list').textContent='';if(user)setTimeout(async()=>{const r=await db.rpc('admin_mi');$('mod').hidden=r.data!==true},0);$('giris').hidden=!!user;$('gez').textContent=user?'Enter the wall':'Explore the wall';$('hesap').hidden=!user;$('kim').textContent=user?user.email:''}
+function who(s){user=s&&s.user;$('mod').hidden=$('ist').hidden=true;$('stat').textContent='';$('list').textContent='';if(user)setTimeout(async()=>{const r=await db.rpc('admin_mi');$('mod').hidden=$('ist').hidden=r.data!==true},0);$('giris').hidden=!!user;$('gez').textContent=user?'Enter the wall':'Explore the wall';$('hesap').hidden=!user;$('kim').textContent=user?user.email:''}
 if(db){db.auth.getSession().then(r=>who(r.data.session));db.auth.onAuthStateChange((_,s)=>{who(s);setTimeout(load,0)})}
 $('gir').onclick=async()=>{const email=$('mail').value.trim();if(!db||!email.includes('@')){$('hm').textContent='Enter a valid email.';return}
 const r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});$('hm').textContent=r.error?'Could not send the link. Try again later.':'Check your email for the link.'};
@@ -222,6 +224,10 @@ if(k&&k.img){const i=new Image();i.src=k.img;try{await i.decode();x.drawImage(i,
 x.fillStyle='#fff';x.font='bold 100px system-ui';x.fillText(`I’m #${no}`,540,1280);if(k&&k.ad){x.font='bold 60px system-ui';x.fillText(k.ad,540,1180,900);x.font='bold 100px system-ui'}x.font='56px system-ui';x.fillText('Where will your face be?',540,1400);x.font='40px system-ui';x.fillText((location.host+location.pathname).replace(/\/$/,''),540,1780);
 const url=c.toDataURL('image/png');$('kimg').src=url;$('kimg').hidden=false;$('msg').textContent='Press and hold the card to save it.';
 try{const f=new File([await(await fetch(url)).blob()],'facewall-card.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:`I’m #${no} on Face Wall. ${location.origin+location.pathname}#${no}`})}catch(e){}};
+$('ist').onclick=async()=>{const r=await db.rpc('ziyaret_ozet'),v=r.data&&r.data[0];$('stat').textContent=v?`Today: ${v.bugun} · Last 7 days: ${v.hafta} · Total: ${v.toplam}`:'Could not load.';
+const m=await db.rpc('uye_listesi');if(m.error)return;const p=document.createElement('p'),o=document.createElement('ol');p.textContent=`Members: ${m.data[0]?m.data[0].toplam:0}`;o.setAttribute('translate','no');
+m.data.forEach(u=>{const li=document.createElement('li');li.textContent=u.isim;o.append(li)});$('stat').append(p,o)};
+if(db){const day=new Date().toDateString();let seen;try{seen=localStorage.getItem('seen')}catch(e){}if(seen!==day)db.rpc('ziyaret_say').then(r=>{if(!r.error)try{localStorage.setItem('seen',day)}catch(e){}})}
 load().then(()=>{const n=+location.hash.slice(1);if(n)go(n)});
 </script><button id="ab" type="button" aria-label="Open assistant" style="position:fixed;right:14px;bottom:14px;z-index:6;border:0;border-radius:30px;padding:12px 18px;font:bold 15px system-ui;color:#fff;background:linear-gradient(90deg,#6d38ff,#ffa84a)">Ask me</button>
 <div id="ap" hidden style="position:fixed;right:10px;left:10px;bottom:70px;z-index:6;max-width:400px;margin-left:auto;max-height:65vh;overflow:auto;padding:14px;border-radius:16px;border:1px solid #7c4dff;background:#120d33;color:#fff">
