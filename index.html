@@ -127,7 +127,7 @@ cx.strokeStyle=col('--line');cx.lineWidth=Math.min(1,1/z);cx.beginPath();for(let
 const at=no=>{const i=no-page*N-1;return[i%100*10,Math.floor(i/100)*10]};
 for(const no in data){const k=data[no],[x,y]=at(+no);if(k.img){let p=pics[k.img];if(!p){p=pics[k.img]=new Image();p.onload=draw;p.src=k.img}if(p.complete)cx.drawImage(p,x,y,10,10)}else{cx.fillStyle=col('--line');cx.fillRect(x,y,10,10)}}
 if(z>=6){cx.save();cx.setTransform(1,0,0,1,0,0);const w=10*z,b=w*.22;cx.font=`bold ${b*.72}px system-ui`;cx.textAlign='center';cx.textBaseline='middle';
-for(const no in data){const k=data[no];if(!k.ad)continue;const[x,y]=at(+no),sx=x*z+ox,sy=y*z+oy;if(sx>1000||sy>1000||sx+w<0||sy+w<0)continue;cx.fillStyle='#000b';cx.fillRect(sx,sy+w-b,w,b);cx.fillStyle='#fff';cx.fillText(k.ad,sx+w/2,sy+w-b/2,w*.94)}cx.restore()}
+for(const no in data){const k=data[no];if(!k.ad)continue;const[x,y]=at(+no),sx=x*z+ox,sy=y*z+oy;if(sx>1000||sy>1000||sx+w<0||sy+w<0)continue;cx.fillStyle='#000b';cx.fillRect(sx,sy+w-b,w,b);cx.fillStyle='#fff';if(k.rozet){const m=w*.74,t=Math.min(cx.measureText(k.ad).width,m);cx.fillText(k.ad,sx+(w-b)/2,sy+w-b/2,m);rz(cx,sx+(w-b)/2+t/2+b*.1,sy+w-b*.9,b*.8)}else cx.fillText(k.ad,sx+w/2,sy+w-b/2,w*.94)}cx.restore()}
 if(sec>page*N&&sec<=(page+1)*N){const[x,y]=at(sec);cx.strokeStyle=col('--hot');cx.lineWidth=2.5/z+.5;cx.strokeRect(x,y,10,10)}
 $('pg').textContent=`${page*N+1} – ${(page+1)*N}`}
 const pts=new Map();let moved=0;
@@ -144,14 +144,14 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,...
 $('zi').onclick=()=>zoom(2);$('zo').onclick=()=>zoom(.5);
 $('foto').onchange=e=>$('fn').textContent=e.target.files[0]?e.target.files[0].name.slice(0,18):'Add image or logo';
 async function load(){draw();if(!db){$('info').textContent='Setup incomplete: database not connected.';return}
-const a={data:[]};for(let s=0;;s+=1000){const r=await db.from('duvar').select('no,ad,img,benim').gt('no',page*N).lte('no',(page+1)*N).order('no').range(s,s+999);if(r.error){a.error=r.error;break}a.data.push(...r.data);if(r.data.length<1000)break}
+const a={data:[]};for(let s=0;;s+=1000){const r=await db.from('duvar').select('no,ad,img,benim,rozet').gt('no',page*N).lte('no',(page+1)*N).order('no').range(s,s+999);if(r.error){a.error=r.error;break}a.data.push(...r.data);if(r.data.length<1000)break}
 const c=await db.from('duvar').select('*',{count:'exact',head:true});
 if(a.error||c.error){$('info').textContent='Could not load the wall. Refresh the page.';return}
 cnt=c.count;data={};a.data.forEach(k=>data[k.no]=k);$('info').textContent=`${c.count} squares claimed out of ${TOP.toLocaleString('en')} in total.`;draw()}
 const price=()=>cnt<500000?5:10;
 function pick(no){sec=no;const k=data[no],mine=!!(k&&k.benim);$('f').hidden=false;$('msg').textContent='';
 $('sel').textContent=`Square #${no}`+(!k?'':mine?' is yours':': '+(k.ad||'taken'));
-$('buy').hidden=!!k;$('buy').textContent=user?'Get your free square':'Sign in to get your free square';
+if(k&&k.rozet)$('sel').insertAdjacentHTML('beforeend',BADGE);$('buy').hidden=!!k;$('buy').textContent=user?'Get your free square':'Sign in to get your free square';
 $('ed').hidden=!mine;$('kart').hidden=!mine;$('kimg').hidden=true;$('rep').hidden=!(k&&!mine&&(k.img||k.ad));history.replaceState(null,'','#'+no);draw()}
 async function go(no){if(!(no>=1&&no<=TOP))return;page=Math.floor((no-1)/N);await load();pick(no);{const i=(no-1)%N;z=8;ox=500-(i%100*10+5)*z;oy=500-(Math.floor(i/100)*10+5)*z;draw();cv.scrollIntoView({block:'center'})}}
 $('on').onclick=()=>{if(page>0){page--;load()}};
@@ -315,5 +315,38 @@ if(r.error){p.textContent='Could not load.';return}const v=s.data&&s.data[0],t=d
 t.textContent=(v?`Visits today: ${v.bugun} · 7 days: ${v.hafta} · Total: ${v.toplam} · `:'')+`Members: ${r.data[0]?r.data[0].toplam:0}`;p.append(t);
 r.data.forEach(x=>{const c=card(x.isim,x.foto,x.kare?'Square #'+x.kare:'No square yet');c.setAttribute('translate','no');p.append(c)})}
 $('t1').onclick=members;$('t2').onclick=()=>{tab(2);$('list').textContent='Loading…';queue()};$('px').onclick=()=>$('pn').hidden=true;
+</script>
+<button id="bb" type="button" hidden></button>
+<section id="ov" hidden><div class="hd"><strong id="ot" style="flex:1"></strong><button class="mi" type="button" id="ox" style="width:48px;margin:0" aria-label="Kapat">✕</button></div><div id="tabs" class="hd" hidden></div><div id="om" role="status"></div><div id="ob"></div></section>
+<style>#ov{position:fixed;inset:0;z-index:10;overflow:auto;background:#000;color:#fff;padding:12px;box-sizing:border-box}.hd{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.gd{border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;overflow-wrap:anywhere}.gd img{width:110px;height:110px;border-radius:8px;display:block}.gd button,.gd select,.gd input{margin:6px 6px 0 0;padding:9px;border-radius:8px;border:1px solid #444;background:#17171f;color:#fff;font:inherit;max-width:100%}.gd .ok{background:#6d38ff}
+.rz{width:1em;height:1em;vertical-align:-.12em;margin-left:.25em}#mb b{font-size:12px;background:#ff4d6d;border-radius:9px;padding:1px 6px;margin-left:4px;vertical-align:top}</style>
+<script>
+const BADGE='<svg class="rz" viewBox="0 0 16 16" role="img" aria-label="Moderatör"><defs><linearGradient id="rg" x2="1" y2="1"><stop stop-color="#3ee7ff"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs><path fill="url(#rg)" d="M8 0l7 3.5v7L8 16l-7-5.500v-7z"/><path d="M4.500 8.300l2.300 2.300 4.400-4.800" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function rz(c,x,y,s){c.save();c.translate(x,y);c.scale(s/16,s/16);const g=c.createLinearGradient(0,0,16,16);g.addColorStop(0,'#3ee7ff');g.addColorStop(1,'#8b3dff');c.fillStyle=g;c.fill(new Path2D('M8 0l7 3.5v7L8 16l-7-5.5v-7z'));c.strokeStyle='#fff';c.lineWidth=1.8;c.stroke(new Path2D('M4.5 8.3l2.3 2.3 4.4-4.8'));c.restore()}
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function open_(title){$('ov').hidden=false;$('ov').setAttribute('translate','no');$('ot').textContent=title;$('tabs').hidden=true;$('tabs').textContent='';$('om').textContent='';$('ob').textContent='Yükleniyor…';shut()}
+$('ox').onclick=()=>{$('ov').hidden=true;load()};
+const D={bekliyor:'Onay Bekleyenler',onaylandi:'Onaylananlar',reddedildi:'Reddedilenler'};
+async function mods(d){open_('Moderasyon Paneli');$('tabs').hidden=false;for(const k in D){const b=el('button',D[k],'tb'+(k===d?' on':''));b.type='button';b.style.fontSize='13px';b.onclick=()=>mods(k);$('tabs').append(b)}
+const r=await db.rpc('mod_liste',{p_durum:d});$('ob').textContent='';if(r.error){$('om').textContent='Yüklenemedi.';return}if(!r.data.length)$('ob').textContent='Gönderi yok.';
+r.data.forEach(g=>{const c=el('div','','gd');if(g.img){const i=new Image();i.src=g.img;i.alt='Önizleme';c.append(i)}
+c.append(el('div',`${g.ad} · Kare #${g.no}`),el('small',`${new Date(g.tarih).toLocaleString('tr-TR')} · ${D[g.durum]}`+(g.sebep?' · Sebep: '+g.sebep:'')));
+if(d==='bekliyor'){const ok=el('button','Onayla','ok'),no=el('button','Reddet'),box=el('div'),s=el('select'),i=el('input'),y=el('button','Reddi gönder');box.hidden=true;i.placeholder='Açıklama (isteğe bağlı)';i.maxLength=150;
+['Face Wall kurallarına uygun değil.','Uygunsuz içerik.','Görüntü kalitesi yetersiz.','Yanlış veya geçersiz görsel.','Diğer.'].forEach(t=>s.append(el('option',t)));box.append(s,i,y);
+const act=async(o,why)=>{ok.disabled=no.disabled=y.disabled=true;$('om').textContent='İşleniyor…';const x=await db.rpc('mod_karar',{p_id:g.id,p_onay:o,p_sebep:why});
+if(x.error){await mods('bekliyor');$('om').textContent='İşlem yapılamadı. Gönderi değişmiş olabilir.'}else{await mods('bekliyor');$('om').textContent=o?'Onaylandı.':'Reddedildi.'}};
+ok.onclick=()=>act(true,'');no.onclick=()=>box.hidden=!box.hidden;y.onclick=()=>act(false,(s.value+' '+i.value).trim());c.append(ok,no,box)}$('ob').append(c)})}
+async function notes(){open_('Bildirimler');const r=await db.rpc('bildirim_listesi');$('ob').textContent='';if(r.error){$('om').textContent='Yüklenemedi.';return}if(!r.data.length)$('ob').textContent='Bildirim yok.';
+r.data.forEach(n=>{const c=el('div',(n.okundu?'':'● ')+n.metin,'gd');c.onclick=async()=>{if(n.okundu)return;const x=await db.rpc('bildirim_oku',{p_id:n.id});if(!x.error){n.okundu=true;c.textContent=n.metin;badge()}};$('ob').append(c)})}
+async function owners(){open_('Moderatör Listesi');const r=await db.rpc('mod_listesi');$('ob').textContent='';if(r.error){$('om').textContent='Yüklenemedi.';return}
+r.data.forEach(m=>{const c=el('div','','gd'),p=card(m.isim,m.foto&&m.foto.startsWith('https://')?m.foto:'','Moderatör · '+new Date(m.tarih).toLocaleDateString('tr-TR'));
+if(m.foto&&m.foto.startsWith('data:image/')){const i=new Image();i.src=m.foto;i.className='av';p.firstChild.replaceWith(i)}p.lastChild.firstChild.insertAdjacentHTML('afterend',BADGE);
+const x=el('button','Yetkiyi kaldır');let a=false;x.onclick=async()=>{if(!a){a=true;x.textContent='Emin misin? Tekrar dokun';return}await db.rpc('mod_cikar',{p_uid:m.uid});owners()};c.append(p,x);$('ob').append(c)});
+const f=el('div','','gd'),i=el('input'),b=el('button','Moderatör ekle','ok');i.type='number';i.placeholder='Kare numarası';b.onclick=async()=>{const x=await db.rpc('mod_ekle',{p_no:+i.value});if(x.error)$('om').textContent='Eklenemedi. Kare boş veya zaten moderatör.';else owners()};f.append(i,b);$('ob').append(f)}
+async function badge(){const b=$('mb');b.textContent='☰';if(!user)return;const r=await db.rpc('bildirim_listesi'),n=(r.data||[]).filter(x=>!x.okundu).length;if(n){b.textContent='☰';b.append(el('b',String(n)))}}
+const base=menu;menu=async()=>{await base();if(!user)return;item('Bildirimler',notes);const[m,a]=await Promise.all([db.rpc('mod_mi'),db.rpc('admin_mi')]);if(m.data===true)item('Moderasyon Paneli',()=>mods('bekliyor'));if(a.data===true)item('Moderatör Listesi',owners)};
+$('mb').onclick=menu;
+if(db)db.auth.onAuthStateChange(()=>setTimeout(badge,0));
 </script>
 </body></html>
