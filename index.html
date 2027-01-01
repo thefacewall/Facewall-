@@ -284,4 +284,25 @@ document.querySelectorAll('[placeholder]').forEach(e=>ap(e,()=>e.placeholder,v=>
 new MutationObserver(run).observe(document.body,{subtree:true,childList:true,characterData:true});
 sel.onchange=()=>{L=sel.value;try{localStorage.setItem('lang',L)}catch(e){}run()};run();
 </script>
+<button id="mb" type="button" aria-label="Menu" style="position:fixed;top:8px;left:8px;z-index:8;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:5px 12px;font-size:20px">☰</button>
+<nav id="dr" hidden style="position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;z-index:9;overflow:auto;background:#0d0d14;color:#fff;border-right:1px solid #333;padding:16px;box-sizing:border-box">
+<button class="mi" id="mx" type="button">✕</button><div id="me" translate="no"></div><div id="mm"></div></nav>
+<style>.mi{display:block;width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #333;background:#17171f;color:#fff;font:inherit;text-align:left}
+.pr{display:flex;gap:10px;align-items:center;margin-top:10px;overflow-wrap:anywhere}.av{width:40px;height:40px;border-radius:50%;background:#6d38ff;display:grid;place-items:center;flex:none;object-fit:cover}</style>
+<script>
+function card(name,photo,sub){const d=document.createElement('div');d.className='pr';let a;if(photo&&photo.startsWith('https://')){a=new Image();a.referrerPolicy='no-referrer';a.src=photo}else{a=document.createElement('span');a.textContent=(name||'?')[0].toUpperCase()}a.className='av';
+const t=document.createElement('div'),s=document.createElement('small');t.textContent=name;s.textContent=sub;s.style.display='block';s.style.opacity='.7';t.append(s);d.append(a,t);return d}
+function item(text,fn){const b=document.createElement('button');b.type='button';b.className='mi';b.textContent=text;b.onclick=fn;$('mm').append(b)}
+const shut=()=>$('dr').hidden=true;
+async function menu(){$('dr').hidden=false;const me=$('me'),mm=$('mm');me.textContent='';mm.textContent='';
+if(!user){item('Sign in',()=>{shut();$('hello').hidden=false});return}
+const u=user.user_metadata||{};me.append(card(u.full_name||user.email.split('@')[0],u.avatar_url,user.email));
+const q=await db.from('duvar').select('no').eq('benim',true);if(q.data&&q.data[0]){const n=q.data[0].no;item('My square #'+n,()=>{shut();$('hello').hidden=true;go(n)})}
+item('Sign out',()=>{shut();$('cik').click()});
+const a=await db.rpc('admin_mi');if(a.data!==true)return;
+item('Moderation',()=>{shut();$('hello').hidden=true;$('mod').click();$('list').scrollIntoView()});
+const r=await db.rpc('uye_listesi');if(r.error)return;const p=document.createElement('h3');p.textContent='Members: '+(r.data[0]?r.data[0].toplam:0);p.setAttribute('translate','no');mm.append(p);
+r.data.forEach(x=>{const c=card(x.isim,x.foto,x.kare?'Square #'+x.kare:'No square yet');c.setAttribute('translate','no');mm.append(c)})}
+$('mb').onclick=menu;$('mx').onclick=shut;
+</script>
 </body></html>
